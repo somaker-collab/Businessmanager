@@ -1,0 +1,115 @@
+{
+  "rules": {
+    ".read": false,
+    ".write": false,
+    "retail_platform": {
+      "user_retailers": {
+        "$uid": {
+          ".read": "auth != null && auth.uid == $uid",
+          ".write": false
+        }
+      },
+      "retailers": {
+        "$retailerId": {
+          ".read": "auth != null && (auth.token.retailerId == $retailerId || root.child('retail_platform/user_retailers').child(auth.uid).child('retailerId').val() == $retailerId)",
+          ".write": false,
+          "products": {
+            ".indexOn": ["category", "status", "sku", "updatedAt", "stockQuantity"]
+          },
+          "categories": {
+            ".indexOn": ["name", "slug"]
+          },
+          "inventory": {
+            ".indexOn": ["updatedAt", "lowStock"]
+          }
+        }
+      },
+      "social_accounts": {
+        "$retailerId": {
+          ".read": false,
+          ".write": false
+        }
+      },
+      "social_account_status": {
+        "$retailerId": {
+          ".read": "auth != null && (auth.token.retailerId == $retailerId || root.child('retail_platform/user_retailers').child(auth.uid).child('retailerId').val() == $retailerId)",
+          ".write": false
+        }
+      },
+      "social_lookup": {
+        ".read": false,
+        ".write": false
+      },
+      "customers": {
+        "$retailerId": {
+          ".read": "auth != null && (auth.token.retailerId == $retailerId || root.child('retail_platform/user_retailers').child(auth.uid).child('retailerId').val() == $retailerId)",
+          ".write": false,
+          ".indexOn": ["platform", "externalId", "lastMessageAt", "totalSpent"]
+        }
+      },
+      "conversations": {
+        "$retailerId": {
+          ".read": "auth != null && (auth.token.retailerId == $retailerId || root.child('retail_platform/user_retailers').child(auth.uid).child('retailerId').val() == $retailerId)",
+          ".write": false,
+          ".indexOn": ["platform", "lastMessageAt", "unreadCount", "status", "customerId"]
+        }
+      },
+      "messages": {
+        "$retailerId": {
+          "$conversationId": {
+            ".read": "auth != null && (auth.token.retailerId == $retailerId || root.child('retail_platform/user_retailers').child(auth.uid).child('retailerId').val() == $retailerId)",
+            ".write": false,
+            ".indexOn": ["timestamp", "senderType", "externalMessageId"]
+          }
+        }
+      },
+      "orders": {
+        "$retailerId": {
+          ".read": "auth != null && (auth.token.retailerId == $retailerId || root.child('retail_platform/user_retailers').child(auth.uid).child('retailerId').val() == $retailerId)",
+          ".write": false,
+          ".indexOn": ["status", "createdAt", "customerId", "platform", "orderNumber"]
+        }
+      },
+      "order_status_history": {
+        "$retailerId": {
+          "$orderId": {
+            ".read": "auth != null && (auth.token.retailerId == $retailerId || root.child('retail_platform/user_retailers').child(auth.uid).child('retailerId').val() == $retailerId)",
+            ".write": false,
+            ".indexOn": ["timestamp"]
+          }
+        }
+      },
+      "order_idempotency": {
+        ".read": false,
+        ".write": false
+      },
+      "order_drafts": {
+        ".read": false,
+        ".write": false
+      },
+      "webhook_events": {
+        ".read": false,
+        ".write": false
+      },
+      "webhook_jobs": {
+        ".read": false,
+        ".write": false,
+        ".indexOn": ["status", "nextAttemptAt"]
+      },
+      "notification_logs": {
+        "$retailerId": {
+          ".read": "auth != null && (auth.token.retailerId == $retailerId || root.child('retail_platform/user_retailers').child(auth.uid).child('retailerId').val() == $retailerId)",
+          ".write": false,
+          ".indexOn": ["orderId", "status", "createdAt"]
+        }
+      },
+      "audit_logs": {
+        "$retailerId": {
+          ".read": "auth != null && (auth.token.retailerId == $retailerId || root.child('retail_platform/user_retailers').child(auth.uid).child('retailerId').val() == $retailerId)",
+          ".write": false,
+          ".indexOn": ["timestamp", "action"]
+        }
+      }
+    }
+  }
+}

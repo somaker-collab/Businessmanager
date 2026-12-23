@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0d7a64" />
+  <meta name="description" content="Manage products, orders, customers, analytics, and Gemini AI replies across WhatsApp, Instagram, and Facebook Messenger." />
+  <title>RetailFlow — AI Multi-Retailer Business Manager</title>
+  <link rel="manifest" href="/manifest.json" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body>
+  <!-- Offline / Reconnecting Banner -->
+  <div id="networkBanner" class="network-banner hidden" role="status" aria-live="polite">
+    <span id="networkBannerText">You are offline. Showing cached data until reconnected.</span>
+  </div>
+
+  <!-- Auth View -->
+  <div id="authView" class="auth-shell hidden">
+    <div class="auth-card">
+      <div class="auth-brand">
+        <div class="brand-mark" aria-hidden="true">RF</div>
+        <div>
+          <h1 class="auth-title">RetailFlow</h1>
+          <p class="auth-subtitle">AI-Powered Multi-Retailer Manager</p>
+        </div>
+      </div>
+
+      <div class="auth-tabs" role="tablist">
+        <button id="authTabLogin" class="auth-tab active" role="tab" aria-selected="true" type="button">Sign in</button>
+        <button id="authTabRegister" class="auth-tab" role="tab" aria-selected="false" type="button">Create store</button>
+      </div>
+
+      <form id="authForm" class="stack-md" novalidate>
+        <div id="authBusinessGroup" class="field hidden">
+          <label for="authBusinessName">Store name</label>
+          <input id="authBusinessName" type="text" placeholder="e.g. Janakpur Fashion Hub" autocomplete="organization" />
+        </div>
+        <div id="authPhoneGroup" class="field hidden">
+          <label for="authPhone">Phone number</label>
+          <input id="authPhone" type="tel" placeholder="+977 98XXXXXXXX" autocomplete="tel" />
+        </div>
+        <div class="field">
+          <label for="authEmail">Email address</label>
+          <input id="authEmail" type="email" placeholder="you@yourstore.com" autocomplete="email" required />
+        </div>
+        <div class="field">
+          <label for="authPassword">Password</label>
+          <input id="authPassword" type="password" placeholder="At least 6 characters" autocomplete="current-password" required />
+        </div>
+        <p id="authError" class="form-error hidden" role="alert"></p>
+        <button id="authSubmitBtn" class="btn btn-primary btn-block" type="submit">Sign in</button>
+      </form>
+
+      <div id="authNotice" class="auth-notice"></div>
+    </div>
+  </div>
+
+  <!-- Main Authenticated Workspace -->
+  <div id="appShell" class="app-shell hidden">
+    <!-- Desktop Sidebar -->
+    <aside class="sidebar" aria-label="Primary navigation">
+      <div class="sidebar-brand">
+        <div class="brand-mark" aria-hidden="true">RF</div>
+        <div class="brand-copy">
+          <div class="brand-name" id="sidebarStoreName">My Store</div>
+          <div class="brand-id" id="sidebarRetailerId">Workspace</div>
+        </div>
+      </div>
+
+      <nav class="sidebar-nav" id="sidebarNav"></nav>
+
+      <div class="sidebar-footer">
+        <div class="sync-row">
+          <span class="sync-dot" id="sidebarSyncDot"></span>
+          <span id="sidebarSyncLabel">Live sync</span>
+        </div>
+        <button id="sidebarLogoutBtn" class="btn btn-ghost btn-sm btn-block" type="button">Sign out</button>
+      </div>
+    </aside>
+
+    <!-- Main Column -->
+    <div class="main-col">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button id="mobileMenuBtn" class="icon-btn mobile-only" aria-label="Open menu" type="button"></button>
+          <div>
+            <h2 id="pageTitle" class="topbar-title">Home</h2>
+            <p id="pageSubtitle" class="topbar-subtitle">Business overview</p>
+          </div>
+        </div>
+        <div class="topbar-right">
+          <span id="aiHeaderBadge" class="status-chip chip-muted">AI Ready</span>
+          <button id="refreshBtn" class="icon-btn" title="Refresh data" aria-label="Refresh data" type="button"></button>
+        </div>
+      </header>
+
+      <main id="mainContent" class="main-content" tabindex="-1"></main>
+    </div>
+
+    <!-- Mobile Bottom Navigation -->
+    <nav id="bottomNav" class="bottom-nav" aria-label="Mobile navigation"></nav>
+  </div>
+
+  <!-- Mobile More Drawer -->
+  <div id="moreDrawerBackdrop" class="drawer-backdrop hidden"></div>
+  <aside id="moreDrawer" class="more-drawer hidden" aria-label="All sections">
+    <div class="drawer-header">
+      <div>
+        <strong id="drawerStoreName">My Store</strong>
+        <div class="muted text-xs" id="drawerRetailerId"></div>
+      </div>
+      <button id="closeMoreDrawerBtn" class="icon-btn" aria-label="Close menu" type="button"></button>
+    </div>
+    <div id="drawerNavList" class="drawer-nav"></div>
+    <div class="drawer-footer">
+      <button id="drawerLogoutBtn" class="btn btn-ghost btn-block" type="button">Sign out</button>
+    </div>
+  </aside>
+
+  <!-- Generic Modal -->
+  <div id="modalBackdrop" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-sheet">
+      <div class="modal-header">
+        <h3 id="modalTitle">Details</h3>
+        <button id="modalCloseBtn" class="icon-btn" aria-label="Close dialog" type="button"></button>
+      </div>
+      <div id="modalBody" class="modal-body"></div>
+    </div>
+  </div>
+
+  <!-- Toast Stack -->
+  <div id="toastStack" class="toast-stack" aria-live="polite"></div>
+
+  <script type="module" src="/js/app.js"></script>
+</body>
+</html>
